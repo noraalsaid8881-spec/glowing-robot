@@ -1,0 +1,484 @@
+/* =========================
+   الإعدادات العامة
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+/* =========================
+   العنوان
+========================= */
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+header p {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* =========================
+   الإحصائيات
+========================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+.stat span {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.stat p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* =========================
+   صندوق إضافة المهمة
+========================= */
+
+.add-box {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+
+  display: grid;
+  grid-template-columns: 1fr 150px 150px 100px;
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.add-box input,
+.add-box select {
+  height: 45px;
+  padding: 0 12px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  outline: none;
+  background: white;
+
+  font-size: 14px;
+}
+
+.add-box input:focus,
+.add-box select:focus {
+  border-color: #2563eb;
+}
+
+/* زر الإضافة */
+
+#addTask {
+  border: none;
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: white;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+#addTask:hover {
+  background: #1d4ed8;
+}
+
+/* =========================
+   البحث
+========================= */
+
+.search {
+  width: 100%;
+  height: 45px;
+
+  padding: 0 15px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: white;
+
+  font-size: 14px;
+
+  margin-bottom: 6px;
+}
+
+.search:focus {
+  border-color: #2563eb;
+}
+
+/* =========================
+   الفلاتر
+========================= */
+
+#filterSelect {
+  width: 50%;
+  height: 45px;
+
+  padding: 0 12px;
+
+  background-color: #ffffffff;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  color: #374151;
+
+  font-size: 15px;
+
+  outline: none;
+
+  cursor: pointer;
+  display: block;
+  margin: 14px auto;
+}
+
+/* =========================
+   المهمة
+========================= */
+
+.task {
+  background: white;
+
+  padding: 18px;
+
+  border-radius: 10px;
+
+  border: 1px solid #e5e7eb;
+
+  margin-bottom: 10px;
+
+  transition: 0.2s;
+}
+
+/* المهمة المكتملة */
+
+.task.completed {
+  background: #d4fce1;
+  opacity: 0.5;
+}
+
+.task.completed .task-title {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+/* المهمة المتأخرة */
+
+.task.overdue {
+  background: #ffd3d3;
+  opacity: 0.5;
+}
+
+/* =========================
+   أعلى المهمة
+========================= */
+
+.task-top {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.task-title {
+  font-size: 17px;
+  font-weight: bold;
+
+  color: #111827;
+}
+
+/* =========================
+   معلومات المهمة
+========================= */
+
+.task-info {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+.priority,
+.due-date,
+.status {
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+}
+
+/* =========================
+   الأولوية
+========================= */
+
+.priority.high {
+  background: #fee2e2;
+  color: #ff0000;
+}
+
+.priority.medium {
+  background: #fef3c7;
+  color: #ff8800;
+}
+
+.priority.low {
+  background: #dcfce7;
+  color: #00ff5e;
+}
+
+/* =========================
+   حالة المهمة
+========================= */
+
+.status.pending {
+  background: #fef3c7;
+  color: #ff8800;
+}
+
+.status.completed {
+  background: #dcfce7;
+  color: #12de5d;
+}
+
+.status.overdue {
+  background: #fee2e2;
+  color: #ff0000;
+}
+
+/* =========================
+   أزرار المهمة
+========================= */
+
+.task-buttons {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 15px;
+}
+
+.task-buttons button {
+  border: none;
+
+  padding: 8px 13px;
+
+  border-radius: 6px;
+
+  color: white;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+/* إكمال */
+
+.complete-btn {
+  background: #00ff5e;
+}
+
+.complete-btn:hover {
+  background: #3cfd83;
+}
+
+/* تعديل */
+
+.edit-btn {
+  background: #0251fd;
+}
+
+.edit-btn:hover {
+  background: #799cfe;
+}
+
+/* حذف */
+
+.delete-btn {
+  background: #fa0303;
+}
+
+.delete-btn:hover {
+  background: #fd3b3b;
+}
+
+/* =========================
+   لا توجد مهام
+========================= */
+
+.empty {
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+  color: #9ca3af;
+
+  padding: 35px;
+
+  display: none;
+
+  margin-bottom: 15px;
+}
+
+/* =========================
+   حذف المهام المكتملة
+========================= */
+
+.delete-completed {
+  width: 100%;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #fe0303;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 5px;
+
+  transition: 0.2s;
+}
+
+.delete-completed:hover {
+  background: #dc2626;
+}
+
+/* =========================
+   الموبايل
+========================= */
+
+@media (max-width: 750px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .add-box {
+    grid-template-columns: 1fr;
+  }
+
+  #addTask {
+    height: 45px;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .filter {
+    flex: 1;
+    text-align: center;
+  }
+
+  .task-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-buttons {
+    width: 100%;
+  }
+
+  .task-buttons button {
+    flex: 1;
+  }
+}
+
+/* =========================
+   شاشة الموبايل الصغيرة
+========================= */
+
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 28px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 15px 8px;
+  }
+
+  .stat span {
+    font-size: 23px;
+  }
+
+  .stat p {
+    font-size: 12px;
+  }
+}
